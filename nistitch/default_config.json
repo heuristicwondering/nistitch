@@ -14,7 +14,7 @@
                 "Regions listed under the optional drop field are removed prior to combining; these regions should be written as they are named in the fetched atlas's label table."],
     "precedence": "A voxel labeled by more than one atlas goes to the atlas listed first.",
     "reference": "The atlas whose grid the combined atlas is on. The other atlases are brought onto that grid. All atlases must be in the standardized space (specified by source_template) for this to work.",
-    "description": "Written into the header of the created atlas and mask images. 80 characters at most."
+    "description": "Written into the header of the created atlas. 80 characters at most."
   },
   "templates": {
     "source_template": {"template": "MNI152NLin6Asym",
