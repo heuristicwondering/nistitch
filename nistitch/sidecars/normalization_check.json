@@ -1,0 +1,22 @@
+{
+  "index": {
+    "Description": "The region's value in the combined atlas image."
+  },
+  "name": {
+    "Description": "The region's name, as listed in the source atlas's label table."
+  },
+  "atlas": {
+    "Description": "The shorthand name for the source atlas the region comes from."
+  },
+  "source_mm3": {
+    "Description": "Volume of the region in the combined atlas before normalization, in the space of the source template.",
+    "Units": "mm3"
+  },
+  "normalized_mm3": {
+    "Description": "Volume of the region in the normalized atlas, in the space of the target template.",
+    "Units": "mm3"
+  },
+  "ratio": {
+    "Description": "normalized_mm3 divided by source_mm3. 1 means the region's volume is unchanged, below 1 means it shrank, above 1 means it grew, and 0 means the region has no voxels left after normalization."
+  }
+}
