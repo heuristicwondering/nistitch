@@ -1,0 +1,42 @@
+{
+  "notes": {
+    "templates": ["source_template is the space the source atlases are fetched in.",
+                  "target_template should be the space your data were normalized to.",
+                  "If they differ, the combined atlas is normalized to target_template.",
+                  "Under each template, T1w and mask hold the entries that pick that image out in TemplateFlow.",
+                  "mask may be left out if the target template does not have one. The warp checks then cover the whole image.",
+                  "A resolution is TemplateFlow's label for that template (2 means res-2). It is not a voxel size in mm; each template defines its own labels.",
+                  "List only the parts that are in the file's name. A part left out must not be in the name; null also means left out if you wand to be explicit (e.g., {\"desc\": null}. Some templates also need a cohort.",
+                  "The source T1w's resolution does not have to match the atlases', because the transform is in mm. It affects only how precisely the transform is estimated. The normalized atlas is at the target T1w's resolution."],
+    "atlases": ["The atlases that are combined into one whole-brain atlas.",
+                "Each has a name used throughout the pipeline (e.g., cortical, subcortical, cerebellar) and, under it, the atlas's name in TemplateFlow.",
+                "The image field lists the entries that pick out the atlas image; the labels field picks out the corresponding label table. This is because TemplateFlow names the two differently.",
+                "Regions listed under the optional drop field are removed prior to combining; these regions should be written as they are named in the fetched atlas's label table."],
+    "precedence": "A voxel labeled by more than one atlas goes to the atlas listed first.",
+    "reference": "The atlas whose grid the combined atlas is on. The other atlases are brought onto that grid. All atlases must be in the standardized space (specified by source_template) for this to work.",
+    "description": "Written into the header of the created atlas and mask images. 80 characters at most."
+  },
+  "templates": {
+    "source_template": {"template": "MNI152NLin6Asym",
+      "T1w":  {"resolution": 1}},
+    "target_template": {"template": "MNI152Lin",
+      "T1w":  {"resolution": 1},
+      "mask": {"resolution": 1, "desc": "brain"}}
+  },
+  "atlases": {
+    "cortical":    {"atlas": "Schaefer2018",
+      "image":  {"resolution": 1, "segmentation": "7n", "scale": 200},
+      "labels": {"segmentation": "7n", "scale": 200}},
+    "subcortical": {"atlas": "HOSPA",
+      "image":  {"resolution": 1, "segmentation": "th25"},
+      "labels": {},
+      "drop":   ["Left Cerebral White Matter", "Left Cerebral Cortex", "Left Lateral Ventricle",
+        "Right Cerebral White Matter", "Right Cerebral Cortex", "Right Lateral Ventricle"]},
+    "cerebellar":  {"atlas": "Buckner2011",
+      "image":  {"resolution": 1, "segmentation": "7n"},
+      "labels": {"segmentation": "7n"}}
+  },
+  "precedence": ["cortical", "cerebellar", "subcortical"],
+  "reference": "cortical",
+  "description": "Made with NiStitch default settings and Meg needs a postdoc!"
+}
