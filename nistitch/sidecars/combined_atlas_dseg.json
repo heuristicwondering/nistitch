@@ -1,0 +1,20 @@
+{
+  "index": {
+    "Description": "The region's value in the combined atlas image."
+  },
+  "name": {
+    "Description": "The region's name, as listed in the source atlas's label table."
+  },
+  "atlas": {
+    "Description": "The shorthand name for the source atlas the region comes from."
+  },
+  "source_atlas": {
+    "Description": "What is needed to request the source atlas from TemplateFlow, written as key-value pairs: tpl-<template>_atlas-<atlas>, followed by the atlas's image entries from the settings. A resolution is TemplateFlow's label for one of the template's grids, not a size in mm."
+  },
+  "source_index": {
+    "Description": "The region's value as listed in the source atlas image."
+  },
+  "color": {
+    "Description": "A display color for the region, as a hex code. Regions that touch each other have different colors. Colors were chosen to maximize color-blind readability (although not guaranteed color-blind safe for atlases with many regions) and to provide good contrast on both white and black background."
+  }
+}
