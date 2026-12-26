@@ -44,7 +44,7 @@ Uses nibabel, nilearn, TemplateFlow and ANTsPy.
    git clone https://github.com/heuristicwondering/nistitch.git
    pip install ./nistich
    ```
-   To use an environment you already have instead, activate it and run the last line.
+   To use an environment you already have instead, activate it and run the last two lines.
    - Use Python 3.13. TemplateFlow 26 needs 3.13 or newer, and ANTsPy has no ready-made files for newer versions.
    - NiStitch is tested only with the versions in `environment.yml`. Other versions of TemplateFlow can give different atlases from the same settings.
    - **If you used TemplateFlow before version 26**, your download folder keeps its old file names and label tables, so regions can get outdated names or `combine` can stop. Run `templateflow update --migrate`, or set `TEMPLATEFLOW_HOME` to a new folder. Older versions of TemplateFlow may not work with a migrated folder.
