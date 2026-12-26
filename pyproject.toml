@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nistitch"
+version = "0.1.0"
+description = "Combine TemplateFlow atlases into one whole-brain atlas and normalize it to another template."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "antspyx",
+    "nibabel",
+    "nilearn",
+    "numpy",
+    "pandas",
+    "templateflow>=26",
+]
+
+[project.scripts]
+nistitch = "nistitch._cli:main"
+
+[tool.setuptools]
+packages = ["nistitch", "nistitch._utils", "nistitch.sidecars"]
+
+[tool.setuptools.package-data]
+nistitch = ["*.json"]
+"nistitch.sidecars" = ["*.json"]

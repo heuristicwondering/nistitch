@@ -1,0 +1,25 @@
+# Log files
+*.log
+*.err
+
+# PyCharm
+.idea/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+*.egg-info/
+build/
+
+# Data output
+nistitch_output/
+
+# Internal documentation
+DEV_NOTES.md
+environment_for-cluster.yml
+
+# Developer validation files, too big for GitHub.
+validation-standards/
