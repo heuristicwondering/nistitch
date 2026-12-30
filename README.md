@@ -42,7 +42,7 @@ Uses nibabel, nilearn, TemplateFlow and ANTsPy.
    conda create --name <env> python=3.13
    conda activate <env>
    git clone https://github.com/heuristicwondering/nistitch.git
-   pip install ./nistich
+   pip install ./nistitch
    ```
    To use an environment you already have instead, activate it and run the last two lines.
    - Use Python 3.13. TemplateFlow 26 needs 3.13 or newer, and ANTsPy has no ready-made files for newer versions.
