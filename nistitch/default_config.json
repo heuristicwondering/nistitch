@@ -6,7 +6,7 @@
                   "Under each template, T1w and mask hold the entries that pick that image out in TemplateFlow.",
                   "mask may be left out if the target template does not have one. The warp checks then cover the whole image.",
                   "A resolution is TemplateFlow's label for that template (2 means res-2). It is not a voxel size in mm; each template defines its own labels.",
-                  "List only the parts that are in the file's name. A part left out must not be in the name; null also means left out if you wand to be explicit (e.g., {\"desc\": null}. Some templates also need a cohort.",
+                  "List only the parts that are in the file's name. A part left out must not be in the name; null also means left out if you want to be explicit (e.g., {\"desc\": null}. Some templates also need a cohort.",
                   "The source T1w's resolution does not have to match the atlases', because the transform is in mm. It affects only how precisely the transform is estimated. The normalized atlas is at the target T1w's resolution."],
     "atlases": ["The atlases that are combined into one whole-brain atlas.",
                 "Each has a name used throughout the pipeline (e.g., cortical, subcortical, cerebellar) and, under it, the atlas's name in TemplateFlow.",
